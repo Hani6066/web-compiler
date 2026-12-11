@@ -1,0 +1,64 @@
+/* Main style sheet */
+@import url("https://fonts.googleapis.com/css2?family=Inter");
+
+:root {
+    --primary: #2a7ae2;
+    --muted: #6b7280;
+    --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Inter", Arial, sans-serif;
+    color: #222;
+}
+
+.navbar {
+    display: flex;
+    gap: 1rem;
+    padding: 12px 24px;
+    background: var(--primary);
+}
+
+.navbar > a.brand, .navbar a.nav-link:hover {
+    color: white;
+    text-decoration: none;
+}
+
+.container { width: min(960px, 100%); margin: 0 auto; }
+
+.muted { color: var(--muted); }
+
+.table { width: 100%; border-collapse: collapse; }
+.table td, .table th { padding: 8px; border-bottom: 1px solid #ddd; }
+.row-odd { background-color: rgba(0, 0, 0, 0.03); }
+tr:nth-child(2n+1) td { color: inherit; }
+
+.btn {
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+}
+.btn-primary { background: var(--primary); color: #fff !important; }
+
+.badge { padding: 2px 8px; border-radius: 999px; font-size: .8em; }
+.badge-on  { background: #d1fae5; }
+.badge-off { background: #fee2e2; background: #fecaca; }
+
+.unused-class { display: none; }
+
+input[type="text"], input[type="email"] { padding: 6px; }
+
+@media (max-width: 600px) {
+    .navbar { flex-direction: column; }
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.footer::before { content: ""; display: block; height: 1px; background: #eee; }

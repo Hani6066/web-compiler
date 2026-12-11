@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<main class="container" id="main">
+    <h1 th:text="|${pageTitle} (${#lists.size(users)})|">Users</h1>
+    <p class="muted">Active users: [[${activeCount}]]</p>
+
+    <form th:action="@{/users}" method="get" class="search">
+        <input type="text" name="q" th:value="${param.q}" placeholder="Search...">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <table class="table" th:if="${not #lists.isEmpty(users)}">
+        <thead>
+        <tr><th>#</th><th>Name</th><th>Email</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="u, stat : ${users}" th:classappend="${stat.odd} ? 'row-odd'">
+            <td th:text="${stat.count}">1</td>
+            <td th:text="${u.name}">Name</td>
+            <td th:text="${u.email}">Email</td>
+            <td th:with="label=${u.active ? 'Active' : 'Inactive'}">
+                <span th:text="${label}" th:class="${u.active} ? 'badge badge-on' : 'badge badge-off'">Status</span>
+            </td>
+            <td>
+                <a th:href="@{/users/{id}(id=${u.id})}" class="btn">View</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:unless="${users.size() > 0}" class="empty" th:text="${message}">No users</p>
+    <p id="main">Duplicate id on purpose</p>
+</main>
+
+<div th:replace="~{fragments/layout :: sidebar}"></div>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

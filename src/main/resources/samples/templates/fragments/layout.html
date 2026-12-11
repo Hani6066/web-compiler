@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title}">Title</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar" th:fragment="navbar">
+    <a class="brand" th:href="@{/users}" th:text="#{app.name}">App</a>
+    <a class="nav-link" th:href="@{/users/new}">New user</a>
+</nav>
+<footer class="footer" th:fragment="footer">
+    <p>&copy; 2026 Demo</p>
+</footer>
+</body>
+</html>
