@@ -9,7 +9,8 @@ public final class ASTPrinter {
 
     public static String print(ASTNode root) {
         StringBuilder sb = new StringBuilder();
-        sb.append(root.getLabel()).append("  [line ").append(root.getLine()).append("]\n");
+        if (root == null) return "<empty AST>\n";
+        sb.append(format(root)).append('\n');
         printChildren(root, "", sb);
         return sb.toString();
     }
@@ -20,9 +21,13 @@ public final class ASTPrinter {
             ASTNode child = kids.get(i);
             boolean last = i == kids.size() - 1;
             sb.append(prefix).append(last ? "└── " : "├── ")
-              .append(child.getLabel())
-              .append("  [line ").append(child.getLine()).append("]\n");
+              .append(format(child)).append('\n');
             printChildren(child, prefix + (last ? "    " : "│   "), sb);
         }
+    }
+
+    private static String format(ASTNode node) {
+        return node.getNodeName() + ": " + node.getLabel()
+                + "  [line " + node.getLine() + "]";
     }
 }

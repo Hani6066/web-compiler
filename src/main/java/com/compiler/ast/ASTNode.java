@@ -18,11 +18,20 @@ public abstract class ASTNode {
         this.line = line;
     }
 
-    public int getLine() {
+    /**
+     * Stable node type/name (for example: JClassDecl or HElement).
+     * Kept separate from getLabel(), which may contain source-specific details.
+     */
+    public final String getNodeName() {
+        return getClass().getSimpleName();
+    }
+
+    /** Source line where this node starts (1-based, as reported by ANTLR). */
+    public final int getLine() {
         return line;
     }
 
-    /** Short description of this node, shown when printing the tree. */
+    /** Human-readable description of this node, including relevant details. */
     public abstract String getLabel();
 
     /** Child nodes (empty for leaves). */
