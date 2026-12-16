@@ -61,7 +61,8 @@ public class HTMLASTBuilder extends HTMLParserBaseVisitor<HNode> {
         String text = n.TEXT().getText();
         if (text.isBlank()) return null;                 // ignore indentation / new lines
         int textLine = n.TEXT().getSymbol().getLine() + leadingNewLines(text);
-        return new HText(textLine, text.trim().replaceAll("\\s+", " "), inlineExpressions(text, textLine));
+        return new HText(textLine, text.trim().replaceAll("\\s+", " "),
+        inlineExpressions(text, n.TEXT().getSymbol().getLine()));
     }
 
     private static int leadingNewLines(String s) {
@@ -73,14 +74,23 @@ public class HTMLASTBuilder extends HTMLParserBaseVisitor<HNode> {
         return count;
     }
 
-    private List<TNode> inlineExpressions(String text, int textLine) {
+    private List<TNode> inlineExpressions(String text, int startLine) {
         List<TNode> list = new ArrayList<>();
         Matcher m = INLINE.matcher(text);
+
         while (m.find()) {
             String expr = m.group(1) != null ? m.group(1) : m.group(2);
-            TNode t = parsers.parseThymeleaf("inline", expr, fileName, textLine);
+
+            int expressionLine = startLine
+                    + (int) text.substring(0, m.start()).chars()
+                        .filter(c -> c == '\n').count();
+
+            TNode t = parsers.parseThymeleaf(
+                    "inline", expr, fileName, expressionLine);
+
             if (t != null) list.add(t);
         }
+
         return list;
     }
 
