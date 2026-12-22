@@ -136,7 +136,7 @@ public class HTMLASTBuilder extends HTMLParserBaseVisitor<HNode> {
             }
             HAttribute attr = new HAttribute(line(a), name, value);
             if (attr.isThymeleaf() && value != null && !value.isBlank()) {
-                attr.expression = parsers.parseThymeleaf(attr.thName(), value, fileName, line(a));
+                attr.expression = parsers.parseThymeleaf(attr.thName(), value, fileName, line(a.attrValue()));
             }
             list.add(attr);
         }

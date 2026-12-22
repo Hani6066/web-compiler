@@ -41,7 +41,42 @@ public class SymbolTable {
         return current.resolve(name, kinds);
     }
 
+    // ------------------------------------------------------------------
+    // Modify
+    // ------------------------------------------------------------------
+
+    /** Changes the type / info of a symbol that belongs to this table. */
+    public boolean updateType(Symbol s, String newType) {
+        if (!contains(s)) return false;
+        s.setType(newType);
+        return true;
+    }
+
+    /** Renames a symbol; fails if the same kind and name already exist in its scope. */
+    public boolean rename(Symbol s, String newName) {
+        if (newName == null || newName.isBlank() || !contains(s)) return false;
+        return s.getScope().rename(s, newName);
+    }
+
+    private boolean contains(Symbol s) {
+        return s != null && all.stream().anyMatch(x -> x == s);
+    }
+
+    // ------------------------------------------------------------------
+    // Query
+    // ------------------------------------------------------------------
+
     public List<Symbol> all() { return all; }
+
+    /** Every symbol with this name, in any scope. */
+    public List<Symbol> findByName(String name) {
+        return find(s -> s.getName().equals(name));
+    }
+
+    /** Every symbol declared in this file. */
+    public List<Symbol> findInFile(String file) {
+        return find(s -> file.equals(s.getFile()));
+    }
 
     public List<Symbol> find(Predicate<Symbol> p) {
         return all.stream().filter(p).toList();

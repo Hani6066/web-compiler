@@ -8,9 +8,9 @@ package com.compiler.symbol;
  *  scope : the scope in which it is declared
  */
 public class Symbol {
-    private final String name;
+    private String name;
     private final SymbolKind kind;
-    private final String type;
+    private String type;
     private final String file;
     private final int line;
     private Scope scope;
@@ -30,6 +30,9 @@ public class Symbol {
     public int getLine() { return line; }
     public Scope getScope() { return scope; }
     void setScope(Scope scope) { this.scope = scope; }
+    // package-private: changes must go through SymbolTable to keep it consistent
+    void setName(String name) { this.name = name; }
+    void setType(String type) { this.type = type == null ? "-" : type; }
 
     @Override
     public String toString() {

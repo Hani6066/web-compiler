@@ -38,6 +38,19 @@ public class Scope {
         return null;
     }
 
+    /** Renames a symbol of this scope; returns false if the new name is already taken. */
+    boolean rename(Symbol s, String newName) {
+        String oldKey = s.getKind() + ":" + s.getName();
+        if (symbols.get(oldKey) != s) return false;
+        if (s.getName().equals(newName)) return true;
+        String newKey = s.getKind() + ":" + newName;
+        if (symbols.containsKey(newKey)) return false;
+        symbols.remove(oldKey);
+        s.setName(newName);
+        symbols.put(newKey, s);
+        return true;
+    }
+
     /** Looks the name up in this scope and then in the enclosing scopes. */
     public Symbol resolve(String name, SymbolKind... kinds) {
         for (Scope sc = this; sc != null; sc = sc.parent) {
